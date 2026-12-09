@@ -162,7 +162,7 @@ if (!msg.equalOrderValue && !continuingResp.isEmpty()) {
         continuingResp.forEach(resp -> terminateUnsyncedOrder(runInfo, msg, resp));
         continuingResp = List.of();
 }
-ScenarioBatchExecuteRespMessage repackMsg = msg.withResults(continuing);
+ScenarioBatchExecuteRespMessage repackMsg = msg.withResults(continuingResp);
 ```
 Входное сообщение больше не "портится". После завершения из‑за разных orderId можно просто присвоить пустой список, а не чистить коллекцию. 
 msg.scenarioResultsList по-прежнему содержит исходные ответы.
